@@ -1,0 +1,7 @@
+# The portfolio has no application package dependencies. Maintain CI actions only.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
