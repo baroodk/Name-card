@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Security policy: nothing loads from other sites. The sha256 value matches the
+     script at the bottom, so if you edit that script, update the value too.
+     Links, text and colors are safe to edit. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-/Vf2meO73/unRTOtPcLZ6PX+At93xaiLOXL9Sag7QaI='; base-uri 'none'; form-action 'none'">
+<title>Harvin | Portfolio</title>
+<meta name="description" content="Harvin, founder and CEO of KAKR Labs. Most cybersecurity detects the fire. We build with fireproof material.">
+<meta name="theme-color" content="#000000">
+
+<!-- EDIT: if the page won't live at hs.kakr.ai, change the address here (3 places) -->
+<link rel="canonical" href="https://hs.kakr.ai/">
+<meta property="og:url" content="https://hs.kakr.ai/">
+<meta property="og:image" content="https://hs.kakr.ai/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harvin | Portfolio">
+<meta property="og:description" content="Most cybersecurity detects the fire. We build with fireproof material.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Most cybersecurity detects the fire. We build with fireproof material.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 3 8.5v15L16 31z' fill='%2300B040'/%3E%3Cpath d='M16 1l13 7.5v15L16 31z' fill='%235B7CF5'/%3E%3C/svg%3E">
+
+<style>
+/* EDIT: colors */
+:root {
+  --bg: #000000;
+  --text: #F2F5F2;
+  --muted: #A9B1B8;
+  --line: #2B3036;
+
+  --kakr: #00B040;
+  --kakr-card: #07200F;
+  --kakr-line: #17502B;
+  --kakr-muted: #A9C4B1;
+
+  --eignum: #8FA6FF;
+  --eignum-card: #121A3A;
+  --eignum-line: #303E78;
+  --eignum-muted: #B0B9D8;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.45 var(--sans);
+  padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+}
+.page { max-width: 440px; margin: 0 auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Header */
+h1 { font-size: 1.625rem; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.by { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 14px; color: var(--muted); font-size: .9375rem; line-height: 1.35; }
+.share {
+  flex: none; color: var(--text);
+  min-height: 44px; padding: 0 16px; border-radius: 22px;
+  background: none; border: 1px solid var(--line); font-size: .9375rem;
+}
+
+/* Business cards */
+.cards { display: grid; gap: 12px; }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 16px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--card-line);
+  transition: border-color .18s;
+}
+.kakr { --card: var(--kakr-card); --card-line: var(--kakr-line); --card-muted: var(--kakr-muted); --accent: var(--kakr); }
+.eignum { --card: var(--eignum-card); --card-line: var(--eignum-line); --card-muted: var(--eignum-muted); --accent: var(--eignum); }
+.mark { position: absolute; top: 14px; right: 16px; width: 60px; height: 60px; }
+.card h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; padding-right: 76px; }
+.card .what { margin-top: 6px; padding-right: 76px; font-size: .9375rem; line-height: 1.4; }
+.card .proof { margin: 8px 0 12px; font-size: .875rem; color: var(--card-muted); }
+.cta {
+  margin-top: auto; display: flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 20px; border-radius: 8px;
+  background: var(--accent); color: #000; font-weight: 650; text-decoration: none;
+  transition: background-color .18s;
+}
+.cta::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* whole card is tappable */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.second {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 46px; border-radius: 8px; border: 1px solid var(--accent); font-weight: 600; text-decoration: none;
+}
+/* EIGNUM is the smaller, secondary card */
+.eignum .mark { width: 44px; height: 44px; }
+.eignum h2 { font-size: 1.1875rem; }
+.eignum .what { margin-bottom: 12px; color: var(--card-muted); }
+.eignum .cta { padding: 0 8px; text-align: center; background: none; border: 1px solid var(--accent); color: var(--text); font-weight: 600; min-height: 44px; }
+.cta:focus-visible { outline: none; }
+.card:has(.cta:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.card:active .cta { background: #fff; color: #000; }
+@media (hover: hover) {
+  .card:hover { border-color: var(--accent); }
+  .card:hover:not(:has(.second:hover)) .cta { background: #fff; color: #000; }
+  .second:hover { background: var(--accent); color: #000; }
+  .share:hover, .copy:hover { border-color: var(--text); }
+  .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* Secondary links */
+.links { list-style: none; margin-top: 20px; border-top: 1px solid var(--line); }
+.links li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+.links a { flex: 1; min-width: 0; padding: 14px 0; min-height: 52px; text-decoration: none; font-weight: 550; }
+.links small { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.links .email { font-family: var(--mono); font-size: .8125rem; }
+.copy { min-height: 44px; min-width: 76px; border-radius: 8px; background: none; border: 1px solid var(--line); font-size: .875rem; }
+
+footer { margin-top: 20px; font-size: .8125rem; color: var(--muted); }
+.toast { position: fixed; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; }
+.toast span { display: inline-block; max-width: 100%; padding: 10px 18px; border-radius: 8px; background: #fff; color: #000; font-size: .9375rem; overflow-wrap: anywhere; }
+
+/* The logos draw themselves once, in the order they are written */
+@media (prefers-reduced-motion: no-preference) {
+  .k { stroke-dasharray: 1; animation: draw .5s ease-out both; }
+  .k:nth-child(2) { animation-delay: .3s; } .k:nth-child(3) { animation-delay: .5s; }
+  .e { animation: show .2s linear both; }
+  .e:nth-child(1) { animation-delay: .3s; } .e:nth-child(2) { animation-delay: .42s; }
+  .e:nth-child(3) { animation-delay: .54s; } .e:nth-child(4) { animation-delay: .66s; }
+  .e:nth-child(5) { animation-delay: .78s; } .e:nth-child(6) { animation-delay: .9s; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tablet and desktop: KAKR leads, EIGNUM sits beside it */
+@media (min-width: 760px) {
+  body { padding: 64px 40px 48px; }
+  .page { max-width: 920px; }
+  h1 { font-size: 3.25rem; line-height: 1.08; letter-spacing: -.035em; }
+  .by { margin: 24px 0 32px; font-size: 1.125rem; }
+  .cards { grid-template-columns: 1.7fr 1fr; gap: 16px; }
+  .card { padding: 28px; }
+  .mark { position: static; width: 132px; height: 132px; margin-bottom: 28px; }
+  .card h2 { font-size: 2rem; padding-right: 0; }
+  .card .what { padding-right: 0; font-size: 1.0625rem; margin-top: 8px; }
+  .card .proof { margin: 12px 0 24px; font-size: .9375rem; }
+  .eignum .mark { width: 72px; height: 72px; }
+  .eignum h2 { font-size: 1.375rem; }
+  .eignum .what { font-size: 1rem; margin-bottom: 24px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 32px; }
+  .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Most cybersecurity detects the fire. We build with fireproof material.</h1>
+    <div class="by">
+      <p>Harvin, founder and CEO of KAKR Labs</p>
+      <button class="share" id="share" type="button" hidden>Share</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cards">
+      <section class="card kakr">
+        <svg class="mark" viewBox="135 80 730 840" aria-hidden="true"><path d="M500 100L846.4 300L846.4 700L500 900L153.6 700L153.6 300ZM500 281.3L689.4 390.7L689.4 609.3L500 718.7L310.6 609.3L310.6 390.7ZM500 281.3L500 100M689.4 390.7L846.4 300M689.4 609.3L846.4 700M500 718.7L500 900M310.6 609.3L153.6 700M310.6 390.7L153.6 300M500 500L310.6 390.7M500 500L689.4 390.7M500 500L500 718.7" fill="none" stroke="#00B040" stroke-width="14"/><g fill="none" stroke="#F2F5F2" stroke-width="36"><path class="k" pathLength="1" d="M500 100L500 900"/><path class="k" pathLength="1" d="M500 500L846.4 300"/><path class="k" pathLength="1" d="M500 500L846.4 700"/></g></svg>
+        <h2>Kakr.ai</h2>
+        <p class="what">AI, cybersecurity and data privacy. Your data and keys stay in your control.</p>
+        <p class="proof">PTERI sign-in is live on Google Cloud Marketplace</p>
+        <a class="cta" data-tag href="https://kakr.ai/?utm_source=harvin_links&amp;utm_medium=referral&amp;utm_campaign=founder_page" target="_blank" rel="noopener noreferrer">Visit Kakr.ai</a>
+        <div class="pair">
+          <a class="second" data-tag href="https://kakr.ai/newsroom?utm_source=harvin_links&amp;utm_medium=referral&amp;utm_campaign=founder_page" target="_blank" rel="noopener noreferrer">Newsroom</a>
+          <a class="second" data-tag href="https://kakr.ai/contact?intent=pilot&amp;utm_source=harvin_links&amp;utm_medium=referral&amp;utm_campaign=founder_page#contact-form" target="_blank" rel="noopener noreferrer">Request a pilot</a>
+        </div>
+      </section>
+
+      <section class="card eignum">
+        <svg class="mark" viewBox="73.2 127.8 880.5 744.3" aria-hidden="true"><path class="e" fill="#8B5CF6" d="M948.6 550L775.4 450L226.1 450L197.3 500L226.1 550Z"/><path class="e" fill="#7468F4" d="M780.4 441.3L953.6 541.3L717.8 132.8L660 232.8Z"/><path class="e" fill="#5B7CF5" d="M651.4 227.8L709.1 127.8L290.9 127.8L348.6 227.8Z"/><path class="e" fill="#3E92F3" d="M340 232.8L282.2 132.8L73.2 495L188.6 495Z"/><path class="e" fill="#22A8EC" d="M188.6 505L73.2 505L282.2 867.2L340 767.2Z"/><path class="e" fill="#12BDE0" d="M686 772.2L348.6 772.2L290.9 872.2L686 872.2Z"/></svg>
+        <h2>eignum.com</h2>
+        <p class="what">My consulting work for small and growing businesses: websites, automation and AI agents.</p>
+        <!-- EDIT: point this at the exact Business Health Score page if it has its own address -->
+        <a class="cta" data-tag href="https://eignum.com/?utm_source=harvin_links&amp;utm_medium=referral&amp;utm_campaign=founder_page" target="_blank" rel="noopener noreferrer">Get your Business Health Score</a>
+      </section>
+    </div>
+
+    <ul class="links">
+      <li><a href="https://console.cloud.google.com/marketplace/product/kakrlabs-public/pteri-auth-id" target="_blank" rel="noopener noreferrer">PTERI on Google Cloud<small>See the Marketplace listing</small></a></li>
+      <li><a href="https://pteri.org/get-started" target="_blank" rel="noopener noreferrer">Get your PTERI Score<small>A 40-second security self-assessment</small></a></li>
+      <li><a data-tag href="https://kakr.ai/trust-center?utm_source=harvin_links&amp;utm_medium=referral&amp;utm_campaign=founder_page" target="_blank" rel="noopener noreferrer">Trust Center<small>How KAKR handles security and privacy</small></a></li>
+      <li><a href="https://x.com/KAKRCO" target="_blank" rel="noopener noreferrer">KAKR on X<small>@KAKRCO</small></a></li>
+      <li><a href="mailto:contact@kakr.ai">Email KAKR Labs<small class="email">contact@kakr.ai</small></a><button class="copy" id="copy" type="button" data-copy="contact@kakr.ai" aria-label="Copy email address" hidden>Copy</button></li>
+    </ul>
+  </main>
+
+  <footer>No trackers or cookies. View source to check.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var toast = document.getElementById('toast'), timer;
+  function say(text) {
+    var s = document.createElement('span');
+    s.textContent = text;
+    toast.replaceChildren(s);
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.replaceChildren(); }, 3000);
+  }
+  function copy(text, done) {
+    if (!navigator.clipboard) { say(text); return; }
+    navigator.clipboard.writeText(text).then(function () { say(done); }, function () { say(text); });
+  }
+
+  // Post this page as ?from=instagram and that word is passed on to both sites as utm_content.
+  var from = new URLSearchParams(location.search).get('from');
+  if (from && /^[\w-]{1,40}$/.test(from)) {
+    document.querySelectorAll('a[data-tag]').forEach(function (a) {
+      var u = new URL(a.href);
+      u.searchParams.set('utm_content', from.toLowerCase());
+      a.href = u;
+    });
+  }
+
+  var share = document.getElementById('share'), email = document.getElementById('copy');
+  share.hidden = email.hidden = false;
+  email.addEventListener('click', function () { copy(email.dataset.copy, 'Email address copied'); });
+  share.addEventListener('click', function () {
+    var url = location.origin + location.pathname;
+    if (!navigator.share) { copy(url, 'Page link copied'); return; }
+    navigator.share({ title: document.title, url: url }).catch(function (e) {
+      if (e.name !== 'AbortError') copy(url, 'Page link copied');
+    });
+  });
+})();
+</script>
+</body>
+</html>
